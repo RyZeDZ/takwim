@@ -149,10 +149,11 @@ def update_professor(prof_id: int, body: ProfessorIn, db: DB = Depends(get_db)):
     p.name = body.name.strip()
     if body.max_sessions is not None:
         p.max_sessions = body.max_sessions
-    db.execute(delete(Teaching).where(Teaching.professor_id == p.id))
-    for t in body.teaches:
-        get_or_404(db, Module, t.module_id)
-        set_teaching(db, p.id, t.module_id, t.kinds, t.rank)
+    if "teaches" in body.model_fields_set:  # a rename alone keeps the wish list
+        db.execute(delete(Teaching).where(Teaching.professor_id == p.id))
+        for t in body.teaches:
+            get_or_404(db, Module, t.module_id)
+            set_teaching(db, p.id, t.module_id, t.kinds, t.rank)
     commit_or_409(db)
     return professor_view(db, p)
 

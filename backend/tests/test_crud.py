@@ -47,3 +47,12 @@ def test_professor_accounts(client, admin):
     assert client.get("/admin/professors", headers=admin).json()[0]["availability_filled"] is True
     assert client.put(f"/admin/professors/{p['id']}/availability", headers=admin,
                       json={"unavailable": [{"day": 9, "slot": 0}]}).status_code == 422
+
+
+def test_renaming_a_professor_keeps_their_modules(client, admin, demo):
+    p = client.get("/admin/professors", headers=admin).json()[0]
+    assert p["teaches"]
+    r = client.patch(f"/admin/professors/{p['id']}", headers=admin, json={"name": "Renamed Prof"}).json()
+    assert r["name"] == "Renamed Prof" and r["teaches"] == p["teaches"]
+    r = client.patch(f"/admin/professors/{p['id']}", headers=admin, json={"name": "Renamed Prof", "teaches": []}).json()
+    assert r["teaches"] == []  # an explicit empty list still clears it
