@@ -8,7 +8,8 @@
   The weekly timetable of a university department, built in ten seconds with <b>zero clashes</b>,<br>
   and kept up to date live when a room closes or a professor is absent.<br><br>
   <b><a href="https://uniplan.elkamel.dev">▶ Try the live demo: uniplan.elkamel.dev</a></b>
-  &nbsp;·&nbsp; Français · العربية · English &nbsp;·&nbsp; works on any phone, even offline
+  &nbsp;·&nbsp; Français · العربية · English &nbsp;·&nbsp; works on any phone, even offline<br><br>
+  <b><a href="docs/video/uniplan-demo.mp4">🎬 Watch the 2-minute demo video</a></b>
 </p>
 
 ---
